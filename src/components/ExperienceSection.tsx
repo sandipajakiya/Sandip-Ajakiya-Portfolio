@@ -66,9 +66,42 @@ const ExperienceSection = () => {
         transition={{ duration: 0.8, type: 'spring', bounce: 0.3 }}
       >
         <p className="font-mono text-sm text-primary mb-2 tracking-widest uppercase">02 / Experience</p>
-        <h2 className="section-title mb-12">
-          Where I've <span className="gradient-text">worked</span>
-        </h2>
+        <motion.h2
+          className="section-title mb-12 flex flex-wrap gap-x-2"
+          initial="hidden"
+          animate={inView ? "visible" : "hidden"}
+          variants={{
+            hidden: { opacity: 0 },
+            visible: {
+              opacity: 1,
+              transition: {
+                staggerChildren: 0.1,
+              }
+            }
+          }}
+        >
+          {Array.from("Where I've").map((letter, i) => (
+            <motion.span
+              key={i}
+              variants={{ hidden: { opacity: 0, scale: 0 }, visible: { opacity: 1, scale: 1 } }}
+              className={letter === " " ? "w-2" : "inline-block"}
+            >
+              {letter}
+            </motion.span>
+          ))}
+          <span className="gradient-text ml-2 flex">
+            {Array.from("worked").map((letter, i) => (
+              <motion.span
+                key={i}
+                variants={{ hidden: { opacity: 0, y: -20 }, visible: { opacity: 1, y: 0 } }}
+                transition={{ type: "spring", bounce: 0.6 }}
+                className="inline-block"
+              >
+                {letter}
+              </motion.span>
+            ))}
+          </span>
+        </motion.h2>
 
         <div className="relative">
           {/* Timeline line */}
@@ -78,16 +111,23 @@ const ExperienceSection = () => {
             {experiences.map((exp, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, x: -50, rotateY: -15, scale: 0.9 }}
-                animate={inView ? { opacity: 1, x: 0, rotateY: 0, scale: 1 } : {}}
-                transition={{ duration: 0.7, delay: 0.2 + 0.15 * i, type: 'spring', bounce: 0.4 }}
-                whileHover={{ scale: 1.02, x: 10, rotateY: 2 }}
+                initial={{ opacity: 0, x: -50, rotateX: 20 }}
+                whileInView={{ opacity: 1, x: 0, rotateX: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.7, delay: 0.2 * i, type: 'spring', bounce: 0.4 }}
+                whileHover={{ scale: 1.02, x: 10, rotateY: 2, boxShadow: "0px 10px 40px rgba(0,255,136,0.1)" }}
                 className="relative pl-12 md:pl-20 group cursor-pointer"
                 style={{ transformStyle: 'preserve-3d' }}
                 onClick={() => setSelectedExp(exp)}
               >
                 {/* Timeline dot */}
-                <div className="absolute left-2.5 md:left-6.5 top-2 w-3 h-3 rounded-full bg-primary shadow-[0_0_10px_hsl(187,100%,45%/0.5)] group-hover:scale-150 transition-transform" aria-hidden="true" />
+                <motion.div
+                  initial={{ scale: 0 }}
+                  whileInView={{ scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.4 + (0.2 * i), type: "spring" }}
+                  className="absolute left-[calc(0.625rem-1px)] md:left-[calc(1.625rem-1px)] top-8 w-3.5 h-3.5 rounded-full bg-primary shadow-[0_0_15px_hsl(187,100%,45%/0.8)] border border-background z-10 group-hover:scale-[1.8] group-hover:bg-green-400 group-hover:shadow-[0_0_20px_rgba(0,255,136,0.8)] transition-all duration-300" aria-hidden="true"
+                />
 
                 <div className="glass-card p-6 transition-colors group-hover:border-primary/50 relative overflow-hidden">
                   <div className="flex flex-wrap items-start justify-between gap-2 mb-3">

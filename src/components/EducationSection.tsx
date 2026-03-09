@@ -51,19 +51,53 @@ const EducationSection = () => {
         transition={{ duration: 0.8, type: 'spring', bounce: 0.3 }}
       >
         <p className="font-mono text-sm text-primary mb-2 tracking-widest uppercase">05 / Education</p>
-        <h2 className="section-title mb-12">
-          Academic <span className="gradient-text">background</span>
-        </h2>
+        <motion.h2
+          className="section-title mb-12 flex flex-wrap gap-x-2"
+          initial="hidden"
+          animate={inView ? "visible" : "hidden"}
+          variants={{
+            hidden: { opacity: 0 },
+            visible: {
+              opacity: 1,
+              transition: {
+                staggerChildren: 0.1,
+              }
+            }
+          }}
+        >
+          {Array.from("Academic ").map((letter, i) => (
+            <motion.span
+              key={i}
+              variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0 } }}
+              className={letter === " " ? "w-2" : "inline-block"}
+            >
+              {letter}
+            </motion.span>
+          ))}
+          <span className="gradient-text ml-2 flex">
+            {Array.from("background").map((letter, i) => (
+              <motion.span
+                key={i}
+                variants={{ hidden: { opacity: 0, y: 30, rotateZ: -10 }, visible: { opacity: 1, y: 0, rotateZ: 0 } }}
+                transition={{ type: "spring", bounce: 0.6 }}
+                className="inline-block"
+              >
+                {letter}
+              </motion.span>
+            ))}
+          </span>
+        </motion.h2>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {education.map((edu, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 40, rotateY: 15, scale: 0.9 }}
-              animate={inView ? { opacity: 1, y: 0, rotateY: 0, scale: 1 } : {}}
-              transition={{ duration: 0.6, delay: 0.1 * i, type: 'spring', bounce: 0.4 }}
-              whileHover={{ scale: 1.05, rotateY: -5, rotateX: 5, z: 20 }}
-              className="glass-card p-6 cursor-pointer group transition-colors hover:border-primary/50 relative overflow-hidden"
+              initial={{ opacity: 0, scale: 0.8, x: i % 2 === 0 ? -30 : 30 }}
+              whileInView={{ opacity: 1, scale: 1, x: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.6, delay: 0.1 * i, type: 'spring', bounce: 0.3 }}
+              whileHover={{ scale: 1.05, y: -10, rotateY: 5, rotateX: -2, z: 20, boxShadow: "0px 10px 30px rgba(0,255,136,0.15)" }}
+              className="glass-card p-6 cursor-pointer group transition-all duration-300 border-white/5 hover:border-primary/40 relative overflow-hidden"
               style={{ transformStyle: 'preserve-3d' }}
               onClick={() => setSelectedEdu(edu)}
             >

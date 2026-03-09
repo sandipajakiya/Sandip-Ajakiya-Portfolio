@@ -5,10 +5,29 @@ const HeroSection = () => {
   return (
     <section
       id="hero"
-      className="relative z-10 flex min-h-screen flex-col items-center justify-center px-4 text-center"
+      className="relative z-10 flex min-h-screen flex-col items-center justify-center px-4 text-center overflow-hidden"
       aria-label="Hero"
       style={{ perspective: "1000px" }}
     >
+      {/* Background Floaters */}
+      <motion.div
+        animate={{
+          y: [-20, 20, -20],
+          x: [-20, 20, -20],
+          rotate: [0, 360],
+        }}
+        transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+        className="absolute top-[20%] left-[10%] w-64 h-64 bg-primary/10 rounded-full blur-[80px] -z-10"
+      />
+      <motion.div
+        animate={{
+          y: [20, -20, 20],
+          x: [20, -20, 20],
+          rotate: [360, 0],
+        }}
+        transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+        className="absolute bottom-[20%] right-[10%] w-80 h-80 bg-blue-500/10 rounded-full blur-[100px] -z-10"
+      />
       <motion.div
         initial={{ opacity: 0, y: 80, rotateX: -15, scale: 0.9 }}
         animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
@@ -25,11 +44,40 @@ const HeroSection = () => {
           AI & Full Stack Engineer
         </motion.p>
 
-        <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black leading-[0.9] mb-6">
-          <span className="text-foreground">Sandip</span>
-          <br />
-          <span className="gradient-text">Ajakiya</span>
-        </h1>
+        <motion.h1
+          className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black leading-[0.9] mb-6 flex flex-col gap-2"
+          initial="hidden"
+          animate="visible"
+          variants={{
+            hidden: { opacity: 0 },
+            visible: {
+              opacity: 1,
+              transition: {
+                staggerChildren: 0.1,
+                delayChildren: 0.3
+              }
+            }
+          }}
+        >
+          <div className="overflow-hidden">
+            <motion.span
+              variants={{ hidden: { y: "100%" }, visible: { y: 0 } }}
+              transition={{ duration: 0.7, type: 'spring', bounce: 0.2 }}
+              className="inline-block text-foreground"
+            >
+              Sandip
+            </motion.span>
+          </div>
+          <div className="overflow-hidden">
+            <motion.span
+              variants={{ hidden: { y: "100%" }, visible: { y: 0 } }}
+              transition={{ duration: 0.7, type: 'spring', bounce: 0.2 }}
+              className="inline-block gradient-text"
+            >
+              Ajakiya
+            </motion.span>
+          </div>
+        </motion.h1>
 
         <motion.p
           initial={{ opacity: 0 }}

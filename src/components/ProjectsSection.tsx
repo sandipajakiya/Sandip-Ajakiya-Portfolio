@@ -99,22 +99,59 @@ const ProjectsSection = () => {
         transition={{ duration: 0.8, type: 'spring', bounce: 0.3 }}
       >
         <p className="font-mono text-sm text-primary mb-2 tracking-widest uppercase">03 / Projects</p>
-        <h2 className="section-title mb-12">
-          Things I've <span className="gradient-text">built</span>
-        </h2>
+        <motion.h2
+          className="section-title mb-12 flex flex-wrap gap-x-2"
+          initial="hidden"
+          animate={inView ? "visible" : "hidden"}
+          variants={{
+            hidden: { opacity: 0 },
+            visible: {
+              opacity: 1,
+              transition: {
+                staggerChildren: 0.05,
+              }
+            }
+          }}
+        >
+          {Array.from("Things I've").map((letter, i) => (
+            <motion.span
+              key={i}
+              variants={{ hidden: { opacity: 0, y: 50 }, visible: { opacity: 1, y: 0 } }}
+              className={letter === " " ? "w-2" : "inline-block"}
+            >
+              {letter}
+            </motion.span>
+          ))}
+          <span className="gradient-text ml-2 flex">
+            {Array.from("built").map((letter, i) => (
+              <motion.span
+                key={i}
+                variants={{ hidden: { opacity: 0, y: 50, rotateX: 90 }, visible: { opacity: 1, y: 0, rotateX: 0 } }}
+                transition={{ type: "spring", bounce: 0.5 }}
+                className="inline-block"
+              >
+                {letter}
+              </motion.span>
+            ))}
+          </span>
+        </motion.h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {projects.map((project, i) => (
             <motion.div
               key={project.title}
-              initial={{ opacity: 0, y: 40, rotateY: 20, scale: 0.8 }}
-              animate={inView ? { opacity: 1, y: 0, rotateY: 0, scale: 1 } : {}}
-              transition={{ duration: 0.6, delay: 0.1 * i, type: 'spring', bounce: 0.4 }}
-              whileHover={{ scale: 1.05, rotateY: 5, rotateX: -5, z: 20 }}
-              className="glass-card p-6 group flex flex-col cursor-pointer transition-colors hover:border-primary/50"
+              initial={{ opacity: 0, y: 60, rotateX: 30, scale: 0.8 }}
+              whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.7, delay: 0.1 * (i % 2), type: 'spring', bounce: 0.3 }}
+              whileHover={{ scale: 1.03, y: -10, rotateY: 5, rotateX: -2, z: 30, boxShadow: "0px 20px 40px rgba(0,255,136,0.1)" }}
+              className="glass-card p-6 group flex flex-col cursor-pointer transition-colors border-white/5 hover:border-primary/40 relative overflow-hidden"
               style={{ transformStyle: 'preserve-3d' }}
               onClick={() => setSelectedProject(project)}
             >
+              {/* Animated Background Gradient on Hover */}
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
               <div className="flex items-start justify-between mb-3">
                 <div className="p-3 bg-primary/10 rounded-lg group-hover:bg-primary/20 transition-colors">
                   <project.icon className="text-primary shrink-0" size={24} />

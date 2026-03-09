@@ -61,9 +61,42 @@ const ContactSection = () => {
       >
         <div className="text-center mb-16">
           <p className="font-mono text-sm text-primary mb-2 tracking-widest uppercase">06 / Contact</p>
-          <h2 className="section-title mb-4">
-            Let's <span className="gradient-text">connect</span>
-          </h2>
+          <motion.h2
+            className="section-title mb-4 flex justify-center flex-wrap gap-x-2"
+            initial="hidden"
+            animate={inView ? "visible" : "hidden"}
+            variants={{
+              hidden: { opacity: 0 },
+              visible: {
+                opacity: 1,
+                transition: {
+                  staggerChildren: 0.1,
+                }
+              }
+            }}
+          >
+            {Array.from("Let's ").map((letter, i) => (
+              <motion.span
+                key={i}
+                variants={{ hidden: { opacity: 0, x: -10 }, visible: { opacity: 1, x: 0 } }}
+                className={letter === " " ? "w-2" : "inline-block"}
+              >
+                {letter}
+              </motion.span>
+            ))}
+            <span className="gradient-text ml-2 flex">
+              {Array.from("connect").map((letter, i) => (
+                <motion.span
+                  key={i}
+                  variants={{ hidden: { opacity: 0, y: 30, rotateZ: -10 }, visible: { opacity: 1, y: 0, rotateZ: 0 } }}
+                  transition={{ type: "spring", bounce: 0.6 }}
+                  className="inline-block"
+                >
+                  {letter}
+                </motion.span>
+              ))}
+            </span>
+          </motion.h2>
           <p className="section-subtitle mx-auto">
             I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
           </p>
