@@ -15,12 +15,20 @@ const skillCategories = [
     skills: ['MongoDB', 'MySQL', 'Mongoose'],
   },
   {
-    title: 'AI / ML',
-    skills: ['OpenAI API', 'LLM Integration', 'GenAI Automation', 'Python'],
-  },
-  {
     title: 'Tools & Cloud',
     skills: ['Git', 'GitHub', 'Postman', 'AWS (Basic)', 'VS Code'],
+  },
+  {
+    title: 'Certifications',
+    skills: ['Node.js (Infosys)', 'React.js (Infosys)', 'AWS Academy Cloud Foundations', 'SQL Programming (Infosys)'],
+  },
+  {
+    title: 'Soft Skills',
+    skills: ['Communication', 'Problem Solving', 'Teamwork', 'Time Management'],
+  },
+  {
+    title: 'Activities & Languages',
+    skills: ['MUFest 2024 Tech Support', 'Open-source Contributions', 'Tech Meetups', 'Gujarati (Native)', 'Hindi', 'English'],
   },
 ];
 
@@ -98,8 +106,8 @@ const SkillsSection = () => {
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.3, delay: (0.1 * i) + (0.05 * skillIdx) }}
-                    whileHover={{ scale: 1.1, y: -2 }}
-                    className="skill-badge"
+                    whileHover={{ scale: 1.15, rotate: [-2, 2, -2, 0], y: -3 }}
+                    className="skill-badge hover:shadow-[0_0_15px_hsl(187,100%,45%)]"
                   >
                     {skill}
                   </motion.span>

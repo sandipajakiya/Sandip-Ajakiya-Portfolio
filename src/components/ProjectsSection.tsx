@@ -1,6 +1,6 @@
 import { motion, useInView } from 'framer-motion';
 import { useRef, useState } from 'react';
-import { ExternalLink, Bot, Newspaper, ShoppingCart, MessageSquare, ListTodo, BarChart3, ScanFace, Building2, Github, Layout } from 'lucide-react';
+import { ExternalLink, Bot, MessageSquare, ListTodo, BarChart3, ScanFace, Building2, Github, Layout, Sparkles, Brain, Cpu, Database } from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -10,74 +10,74 @@ import {
 
 const projects = [
   {
-    title: 'AI Chat Automation Dashboard',
-    desc: 'LLM-powered workflow assistant with multi-model support and conversation management',
-    icon: Bot,
-    tags: ['React', 'Node.js', 'OpenAI', 'WebSocket'],
-    fullDesc: "A comprehensive AI-powered dashboard that allows users to manage automated chat workflows. It integrates with multiple LLM providers (OpenAI, Anthropic, local models) and supports real-time WebSocket communication for seamless conversational experiences. Features include conversation history, prompt template management, and analytics on AI usage.",
+    title: 'Enterprise GenAI Data Analyzer',
+    desc: 'Automated data intelligence pipeline using specialized LLM agents',
+    icon: Sparkles,
+    tags: ['React', 'Python', 'LangChain', 'OpenAI'],
+    fullDesc: "An enterprise-grade document intelligence platform that allows businesses to upload massive corpuses of unstructured data. Using LangChain and highly specialized agentic LLMs, the system automatically tags, summarizes, and answers deep analytical queries regarding the dataset, drastically reducing manual review times.",
     github: "https://github.com/",
     live: "https://example.com/"
   },
   {
-    title: 'Blogify',
-    desc: 'Full-featured MERN blogging platform with auth, comments, and image uploads',
+    title: 'Cognitive Sales Assistant (Conversational AI)',
+    desc: 'Real-time contextual conversational agent for E-Commerce',
     icon: MessageSquare,
-    tags: ['React', 'MongoDB', 'Express', 'JWT'],
-    fullDesc: "A complete blogging platform built on the MERN stack. Designed with a clean, modern UI featuring rich text editing, secure JWT authentication, and image upload capabilities via Cloudinary. Includes an interactive comment section, like functionality, and user profiles.",
+    tags: ['Node.js', 'React', 'MongoDB', 'WebSockets'],
+    fullDesc: "A cognitive conversational AI widget built to integrate securely into E-commerce stores. The agent utilizes RAG (Retrieval-Augmented Generation) against live product databases to converse with users natively, negotiate parameters, and automatically add relevant products to carts via WebSockets.",
     github: "https://github.com/",
     live: "https://example.com/"
   },
   {
-    title: 'Real-Time Analytics Dashboard',
-    desc: 'Live data visualization with WebSocket streaming and interactive charts',
-    icon: BarChart3,
-    tags: ['React', 'WebSocket', 'Recharts', 'Node.js'],
-    fullDesc: "An advanced real-time data visualization dashboard designed for monitoring high-throughput systems. Utilizes WebSockets for live data streaming and Recharts for highly interactive and responsive chart rendering. Includes customizable widgets and layout persistence.",
+    title: 'AI Code Review Automation',
+    desc: 'CI/CD integrated robotic code reviewer detecting logical flaws',
+    icon: Cpu,
+    tags: ['Node.js', 'Express', 'GitHub API', 'LLMs'],
+    fullDesc: "Developed a comprehensive CI/CD pipeline automation tool that listens to GitHub Webhooks for new Pull Requests. The tool runs an integrated AI code reviewer that analyzes the diff, comments directly on the PR regarding architectural violations, security flaws, or potential bugs, and approves safe merges automatically.",
     github: "https://github.com/",
     live: "https://example.com/"
   },
   {
-    title: 'SaaS Task Manager with RBAC',
-    desc: 'Multi-role task management system with team collaboration features',
+    title: 'Automated Task Orchestrator (SaaS)',
+    desc: 'Multi-role AI task allocation and management platform',
     icon: ListTodo,
-    tags: ['MERN', 'RBAC', 'JWT', 'REST API'],
-    fullDesc: "A robust SaaS task management application incorporating strict Role-Based Access Control (RBAC). Enables team collaboration through shared boards, real-time activity feeds, and granular permissions. The backend API is highly structured with comprehensive error handling and logging.",
+    tags: ['MERN', 'RBAC', 'GenAI', 'REST API'],
+    fullDesc: "A robust SaaS task management app that handles complex Role-Based Access Control and team collaboration, enhanced heavily by AI orchestration. The system automatically categorizes incoming tickets, assigns them to specialized team members based on historical performance, and provides AI-generated resolutions.",
     github: "https://github.com/",
     live: "https://example.com/"
   },
   {
-    title: 'QuickNews',
-    desc: 'React-powered news aggregator with category filtering and API integration',
-    icon: Newspaper,
-    tags: ['React', 'News API', 'Responsive'],
-    fullDesc: "A blazing-fast news aggregator built with React that interfaces with external News APIs to curate the latest global headlines. It features dynamic category filtering, infinite scrolling, and a responsive design that feels native on both mobile and desktop browsers.",
+    title: 'Predictive Diagnostic Model',
+    desc: 'ML-based predictive diagnostic system processing medical imagery',
+    icon: Brain,
+    tags: ['Python', 'TensorFlow', 'React', 'Flask'],
+    fullDesc: "Built a diagnostic assistance tool that runs convolutional neural networks across uploaded medical scans (like X-Rays or MRIs). The backend processes the heavily specialized imagery via Python/Flask, and serves the results, heatmaps, and confidence scores to a high-performance React dashboard.",
     github: "https://github.com/",
     live: "https://example.com/"
   },
   {
-    title: 'AI Face Detection Classifier',
-    desc: 'ML-based facial recognition and classification system',
+    title: 'Real-Time Telemetry Dashboard',
+    desc: 'Live streaming AI performance visualization processing high-throughput data',
+    icon: BarChart3,
+    tags: ['React', 'WebSocket', 'Recharts', 'Redis'],
+    fullDesc: "An advanced real-time data visualization dashboard designed exclusively to monitor the throughput, health, token consumption, and latency of deployed AI models. Utilizes WebSockets pushed through a Redis pub/sub layer to visualize millions of events seamlessly via Recharts.",
+    github: "https://github.com/",
+    live: "https://example.com/"
+  },
+  {
+    title: 'AI Face Detection & Identity Classifier',
+    desc: 'Edge-based ML facial recognition access system',
     icon: ScanFace,
-    tags: ['Python', 'ML', 'OpenCV', 'React'],
-    fullDesc: "A machine learning project that detects and classifies human faces in real-time or via uploaded images. The backend is built in Python using OpenCV for image processing and a custom-trained CNN, while the frontend provides a sleek React interface for model interaction.",
+    tags: ['OpenCV', 'ML', 'React', 'WebRTC'],
+    fullDesc: "A live identity classification project leveraging WebRTC to stream browser cameras directly into a machine learning classifier. Detects custom-trained faces on either the edge or the server in real-time. Built specifically to handle anti-spoofing logic for highly secure access scenarios.",
     github: "https://github.com/",
     live: "https://example.com/"
   },
   {
-    title: 'E-Commerce Admin Panel',
-    desc: 'Comprehensive admin dashboard with full CRUD operations and analytics',
-    icon: ShoppingCart,
-    tags: ['PHP', 'MySQL', 'Bootstrap'],
-    fullDesc: "A classic yet powerful E-Commerce administrative backend tailored for small businesses. Built with PHP and MySQL, it features comprehensive CRUD operations for inventory management, order tracking, and sales analytics, all wrapped in a responsive Bootstrap UI.",
-    github: "https://github.com/",
-    live: "https://example.com/"
-  },
-  {
-    title: 'Multi-Tenant SaaS Starter',
-    desc: 'Template for building multi-tenant applications with isolated data',
-    icon: Building2,
-    tags: ['MERN', 'Multi-tenant', 'Architecture'],
-    fullDesc: "A foundational architecture template designed for rapid development of B2B SaaS products. It handles complex multi-tenant data isolation at the database level, secure subdomain routing, and unified tenant administration. A significant time-saver for scaling enterprise applications.",
+    title: 'Multi-Tenant Auth & Data Architecture',
+    desc: 'Foundation backend pattern for highly scalable SaaS product lines',
+    icon: Database,
+    tags: ['Node.js', 'MongoDB', 'Docker', 'JWT'],
+    fullDesc: "A battle-tested backend architectural template meant to rapidly spin up B2B applications. It natively supports hard data isolation via partitioned databases based on tenant IDs, extremely optimized caching, securely isolated subdomains, and extensible plug-and-play middleware required for production deployments.",
     github: "https://github.com/",
     live: "https://example.com/"
   },
@@ -153,16 +153,28 @@ const ProjectsSection = () => {
               <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
               <div className="flex items-start justify-between mb-3">
-                <div className="p-3 bg-primary/10 rounded-lg group-hover:bg-primary/20 transition-colors">
-                  <project.icon className="text-primary shrink-0" size={24} />
-                </div>
+                <motion.div
+                  animate={{ y: [0, -5, 0] }}
+                  transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut', delay: i * 0.2 }}
+                  className="p-3 bg-primary/10 rounded-lg group-hover:bg-primary/20 transition-colors"
+                >
+                  <project.icon className="text-primary shrink-0 group-hover:scale-110 transition-transform group-hover:drop-shadow-[0_0_8px_hsl(187,100%,45%)]" size={26} />
+                </motion.div>
                 <div className="flex gap-2 relative z-20">
-                  <a href={project.github} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="text-muted-foreground hover:text-primary transition-colors p-2 z-10 glass-card rounded-full border-none bg-white/5 line-height-none flex items-center justify-center w-9 h-9">
+                  <motion.a
+                    whileHover={{ scale: 1.2, rotate: -10 }}
+                    href={project.github} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}
+                    className="text-muted-foreground hover:text-primary transition-colors p-2 z-10 glass-card rounded-full border-none bg-white/5 line-height-none flex items-center justify-center w-9 h-9"
+                  >
                     <Github size={18} />
-                  </a>
-                  <a href={project.live} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="text-muted-foreground hover:text-primary transition-colors p-2 z-10 glass-card rounded-full border-none bg-white/5 line-height-none flex items-center justify-center w-9 h-9">
+                  </motion.a>
+                  <motion.a
+                    whileHover={{ scale: 1.2, rotate: 10 }}
+                    href={project.live} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}
+                    className="text-muted-foreground hover:text-primary transition-colors p-2 z-10 glass-card rounded-full border-none bg-white/5 line-height-none flex items-center justify-center w-9 h-9"
+                  >
                     <ExternalLink size={18} />
-                  </a>
+                  </motion.a>
                 </div>
               </div>
               <h3 className="text-foreground font-semibold text-xl mb-2 group-hover:text-primary transition-colors">{project.title}</h3>

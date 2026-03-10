@@ -10,9 +10,22 @@ import {
 
 const experiences = [
   {
+    role: 'Project Manager',
+    company: 'Nexvity Infotech',
+    period: 'Mar 2026 – Present',
+    location: 'Rajkot, IN',
+    points: [
+      'Managing end-to-end project lifecycles and cross-functional teams for AI & web development',
+      'Implementing agile workflows to improve team productivity and project delivery speed',
+      'Delivering high-quality modern SaaS platforms and scalable web applications',
+    ],
+    fullDesc: "Leading the planning, execution, and delivery of AI-driven and full-stack web development projects while coordinating cross-functional teams of developers, designers, and stakeholders.\n\nKey Responsibilities:\n• Managing end-to-end project lifecycle from requirement gathering to deployment\n• Coordinating development teams working with React, Node.js, and MongoDB to deliver scalable applications\n• Translating business requirements into technical roadmaps and actionable development tasks\n• Overseeing project timelines, deliverables, and quality assurance processes\n• Implementing agile workflows to improve team productivity and project delivery speed\n• Collaborating with clients and internal teams to align product goals with technical execution\n• Ensuring performance optimization, security standards, and scalable architecture for web applications\n\nKey Contributions:\n• Successfully managed development of modern SaaS platforms, dashboards, and web applications\n• Improved project coordination between design, frontend, and backend teams\n• Delivered high-quality digital products with a focus on performance, scalability, and user experience\n• Introduced better workflow management for faster and more organized product delivery",
+    tags: ["Project Management", "Agile", "Team Leadership", "SaaS", "System Architecture"]
+  },
+  {
     role: 'AI & Full Stack Engineer',
     company: 'Nexvity Infotech',
-    period: 'Jan 2025 – Present',
+    period: 'Jan 2025 – Feb 2026',
     location: 'Rajkot, IN',
     points: [
       'Designing and building AI & GenAI automation systems for production environments',

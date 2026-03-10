@@ -4,6 +4,7 @@ import { Mail, Phone, Github, Linkedin, ArrowUpRight, Send, Loader2 } from 'luci
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
+import emailjs from '@emailjs/browser';
 import { toast } from "sonner";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
@@ -17,7 +18,7 @@ const formSchema = z.object({
 });
 
 const links = [
-  { icon: Mail, label: 'Email', value: 'sandipajakiya@gmail.com', href: 'mailto:sandipajakiya@gmail.com' },
+  { icon: Mail, label: 'Email', value: 'sandipajakiya333@gmail.com', href: 'https://mail.google.com/mail/?view=cm&fs=1&to=sandipajakiya333@gmail.com' },
   { icon: Phone, label: 'WhatsApp', value: '+91 90164 02617', href: 'https://wa.me/919016402617' },
   { icon: Github, label: 'GitHub', value: 'github.com/sandipajakiya', href: 'https://github.com/sandipajakiya' },
   { icon: Linkedin, label: 'LinkedIn', value: 'linkedin.com/in/sandip-ajakiya-3685a6245', href: 'https://www.linkedin.com/in/sandip-ajakiya-3685a6245/' },
@@ -37,18 +38,33 @@ const ContactSection = () => {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
+  async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsSubmitting(true);
-    console.log("Form values:", values);
 
-    // Simulate form submission
-    setTimeout(() => {
+    try {
+      await emailjs.send(
+        'service_4f4c6mp',
+        'template_gyzwqqs',
+        {
+          from_name: values.name,
+          reply_to: values.email,
+          message: values.message,
+        },
+        'qHOUei930wgjUgXqI'
+      );
+
       toast.success("Message sent successfully!", {
         description: "I'll get back to you as soon as possible.",
       });
       form.reset();
+    } catch (error) {
+      console.error("Email API Error:", error);
+      toast.error("Failed to send message.", {
+        description: "Something went wrong. Please try again or email me directly.",
+      });
+    } finally {
       setIsSubmitting(false);
-    }, 1500);
+    }
   }
 
   return (

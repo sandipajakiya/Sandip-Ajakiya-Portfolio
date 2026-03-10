@@ -69,9 +69,7 @@ const AboutSection = () => {
           ))}
         </motion.h2>
         <p className="section-subtitle mb-12">
-          I'm an AI & Full Stack Engineer who transforms complex problems into elegant,
-          production-ready applications. With deep expertise across the MERN stack and modern
-          AI/GenAI tooling, I build systems that are both powerful and delightful to use.
+          I'm a Project Manager and AI & Full Stack Engineer who drives the end-to-end delivery of complex, production-ready applications. By bridging the gap between business objectives and technical execution, I lead cross-functional teams to build powerful SaaS platforms, seamlessly integrating the latest advancements in GenAI and the MERN stack.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -88,7 +86,9 @@ const AboutSection = () => {
             >
               {/* Animated corner accent on hover */}
               <div className="absolute -top-10 -right-10 w-20 h-20 bg-primary/20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              <item.icon className="text-primary mb-3 group-hover:drop-shadow-[0_0_8px_hsl(187,100%,45%)] transition-all" size={28} />
+              <motion.div animate={{ y: [0, -5, 0] }} transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: i * 0.5 }}>
+                <item.icon className="text-primary mb-3 group-hover:drop-shadow-[0_0_12px_hsl(187,100%,45%)] transition-all group-hover:scale-110" size={32} />
+              </motion.div>
               <h3 className="font-semibold text-foreground mb-1">{item.label}</h3>
               <p className="text-muted-foreground text-sm">{item.desc}</p>
             </motion.div>

@@ -10,28 +10,28 @@ import {
 
 const education = [
   {
-    degree: 'B.Tech in Information Technology',
-    institution: 'Marwadi University',
-    period: '2020 – 2024',
+    degree: 'B. Tech in Information Technology',
+    institution: 'Marwadi University - Rajkot',
+    period: 'Sep 2021 – May 2025',
     detail: 'CGPA: 7.64',
     fullDesc: "I successfully completed my Bachelor of Technology majoring in Information Technology at Marwadi University. During my tenure, I developed a strong foundational understanding of computer science principles including Data Structures, Object-Oriented Programming, Database Management Systems, and Software Engineering lifecycles.\n\nMy studies frequently intersected with modern web technologies, sparking my interest in full stack development. Throughout the degree, I was hands-on with numerous academic projects that simulated real-world product development—from building full-fledged APIs to deploying web applications.",
     achievements: ["Core team member of the University Technical Club", "Completed multiple capstone engineering projects", "7.64 Cumulative GPA"]
   },
   {
     degree: 'HSC (12th)',
-    institution: 'Gujarat Board',
-    period: '2020',
-    detail: 'Higher Secondary Certificate',
+    institution: 'Brahmanand Vidhya Mandir - Junagadh',
+    period: 'June 2020 – May 2021',
+    detail: 'Percentage: 74.61%',
     fullDesc: "Completed my Higher Secondary education under the Gujarat Secondary and Higher Secondary Education Board. During this time, my coursework heavily focused on Mathematics and Physics, providing me with strong analytical and problem-solving skills critical for an engineering career.",
-    achievements: ["Focus on PCM (Physics, Chemistry, Math)", "Strong analytical foundation"]
+    achievements: ["Focus on PCM (Physics, Chemistry, Math)", "Strong analytical foundation", "Achieved 74.61%"]
   },
   {
     degree: 'SSC (10th)',
-    institution: 'Gujarat Board',
-    period: '2018',
-    detail: 'Secondary School Certificate',
+    institution: 'Brahmanand Vidhya Mandir - Junagadh',
+    period: 'June 2018 – Mar 2019',
+    detail: 'Percentage: 85.17%',
     fullDesc: "Completed my Secondary School Certificate under the Gujarat Secondary Education Board. Built core foundational knowledge across a wide variety of subjects, setting the stage for focused scientific studies in Higher Secondary.",
-    achievements: ["Active in extra-curricular science fairs", "Consistently high academic standing"]
+    achievements: ["Active in extra-curricular science fairs", "Consistently high academic standing", "Achieved 85.17%"]
   },
 ];
 

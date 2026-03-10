@@ -3,6 +3,7 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
 @layer base {
   :root {
     --background: 230 25% 5%;
@@ -66,27 +67,70 @@
     font-family: 'Inter', system-ui, sans-serif;
   }
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: 'Inter', system-ui, sans-serif;
     @apply font-bold tracking-tight;
   }
 
-  code, .font-mono {
+  code,
+  .font-mono {
     font-family: 'JetBrains Mono', monospace;
   }
 }
 
 @layer components {
+  @keyframes border-spin-animation {
+    0% {
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    100% {
+      transform: translate(-50%, -50%) rotate(360deg);
+    }
+  }
+
   .glass-card {
-    @apply relative overflow-hidden rounded-xl border border-white/[0.08];
-    background: linear-gradient(135deg, hsl(230 20% 12% / 0.8), hsl(230 20% 8% / 0.6));
+    @apply relative overflow-hidden rounded-xl;
     backdrop-filter: blur(20px);
     box-shadow: var(--shadow-neon);
+    z-index: 1;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .glass-card::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 250%;
+    height: 250%;
+    background: conic-gradient(from 0deg, transparent 60%, hsl(187 100% 45% / 0.8) 100%);
+    animation: border-spin-animation 5s linear infinite;
+    z-index: -2;
+  }
+
+  .glass-card::after {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    background: linear-gradient(135deg, hsl(230 20% 12% / 0.95), hsl(230 20% 8% / 0.98));
+    border-radius: calc(0.75rem - 1px);
+    z-index: -1;
   }
 
   .glass-card:hover {
-    border-color: hsl(187 100% 45% / 0.2);
     box-shadow: var(--shadow-neon-strong);
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+
+  .glass-card:hover::before {
+    background: conic-gradient(from 0deg, transparent 40%, hsl(187 100% 45%) 80%, hsl(270 80% 65%) 100%);
+    animation-duration: 2.5s;
   }
 
   .neon-text {
@@ -147,6 +191,7 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
   }
@@ -160,7 +205,10 @@ html {
   html {
     scroll-behavior: auto;
   }
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

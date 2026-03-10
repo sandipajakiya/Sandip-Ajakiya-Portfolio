@@ -14,11 +14,33 @@ const navItems = [
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+
+      const sections = navItems.map((item) => item.href.substring(1));
+      let current = '';
+
+      for (const section of sections) {
+        const element = document.getElementById(section);
+        if (element) {
+          const rect = element.getBoundingClientRect();
+          // Adjust 200 threshold as needed for when a section is considered "active"
+          if (rect.top <= 200 && rect.bottom >= 200) {
+            current = section;
+            break;
+          }
+        }
+      }
+      setActiveSection(current);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    // Run once to set initial state
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
@@ -55,13 +77,29 @@ const Navbar = () => {
         {/* Desktop Links (Centered) */}
         <div className="hidden md:flex flex-1 justify-center">
           <ul className="flex items-center gap-8" role="menubar">
-            {navItems.map((item) => (
-              <li key={item.href} role="none">
-                <a href={item.href} className="nav-link" role="menuitem">
-                  {item.label}
-                </a>
-              </li>
-            ))}
+            {navItems.map((item) => {
+              const isActive = activeSection === item.href.substring(1);
+              return (
+                <li key={item.href} role="none" className="relative">
+                  <a
+                    href={item.href}
+                    className={`nav-link text-sm uppercase tracking-wider transition-colors ${isActive ? 'text-primary font-bold' : 'text-foreground/80 hover:text-foreground'}`}
+                    role="menuitem"
+                  >
+                    {item.label}
+                  </a>
+                  {isActive && (
+                    <motion.div
+                      layoutId="navbar-active-indicator"
+                      className="absolute -bottom-1.5 left-0 right-0 h-0.5 bg-primary shadow-[0_0_8px_hsl(187,100%,45%)]"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ duration: 0.3 }}
+                    />
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </div>
 
@@ -96,17 +134,20 @@ const Navbar = () => {
           className="md:hidden glass-card mx-4 mb-4 rounded-xl p-4"
         >
           <ul className="flex flex-col gap-4">
-            {navItems.map((item) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  className="nav-link block py-2"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
+            {navItems.map((item) => {
+              const isActive = activeSection === item.href.substring(1);
+              return (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    className={`block py-2.5 px-4 rounded-lg transition-all text-sm uppercase tracking-wider font-medium ${isActive ? 'bg-primary/10 text-primary border border-primary/20 shadow-[0_0_15px_rgba(0,255,136,0.1)]' : 'text-foreground/80 hover:bg-white/5 hover:text-foreground'}`}
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              );
+            })}
             <li>
               <a
                 href="/Resume_Sandip_Ajakiya.pdf"

@@ -61,8 +61,8 @@ const HeroSection = () => {
         >
           <div className="overflow-hidden">
             <motion.span
-              variants={{ hidden: { y: "100%" }, visible: { y: 0 } }}
-              transition={{ duration: 0.7, type: 'spring', bounce: 0.2 }}
+              variants={{ hidden: { y: "100%", rotateZ: 10, opacity: 0 }, visible: { y: 0, rotateZ: 0, opacity: 1 } }}
+              transition={{ duration: 0.8, type: 'spring', bounce: 0.4 }}
               className="inline-block text-foreground"
             >
               Sandip
@@ -70,8 +70,8 @@ const HeroSection = () => {
           </div>
           <div className="overflow-hidden">
             <motion.span
-              variants={{ hidden: { y: "100%" }, visible: { y: 0 } }}
-              transition={{ duration: 0.7, type: 'spring', bounce: 0.2 }}
+              variants={{ hidden: { y: "100%", rotateZ: -10, opacity: 0 }, visible: { y: 0, rotateZ: 0, opacity: 1 } }}
+              transition={{ duration: 0.8, type: 'spring', bounce: 0.4 }}
               className="inline-block gradient-text"
             >
               Ajakiya
@@ -115,7 +115,9 @@ const HeroSection = () => {
             <Linkedin size={20} className="text-foreground" />
           </motion.a>
           <motion.a
-            href="mailto:sandipajakiya@gmail.com"
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=sandipajakiya333@gmail.com"
+            target="_blank"
+            rel="noopener noreferrer"
             className="glass-card p-3 rounded-full transition-all hover:border-primary/30"
             aria-label="Email"
             whileHover={{ scale: 1.15, rotateX: 15 }}
