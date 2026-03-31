@@ -44,7 +44,7 @@ const SkillsSection = () => {
         animate={inView ? { opacity: 1, y: 0, rotateX: 0, scale: 1 } : {}}
         transition={{ duration: 0.8, type: 'spring', bounce: 0.3 }}
       >
-        <p className="font-mono text-sm text-primary mb-2 tracking-widest uppercase">04 / Skills</p>
+        <p className="font-mono text-sm text-primary mb-2 tracking-widest uppercase">06 / Skills</p>
         <motion.h2
           className="section-title mb-12 flex flex-wrap gap-x-2"
           initial="hidden"

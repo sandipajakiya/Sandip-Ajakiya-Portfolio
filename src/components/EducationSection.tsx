@@ -50,7 +50,7 @@ const EducationSection = () => {
         animate={inView ? { opacity: 1, y: 0, rotateX: 0, scale: 1 } : {}}
         transition={{ duration: 0.8, type: 'spring', bounce: 0.3 }}
       >
-        <p className="font-mono text-sm text-primary mb-2 tracking-widest uppercase">05 / Education</p>
+        <p className="font-mono text-sm text-primary mb-2 tracking-widest uppercase">07 / Education</p>
         <motion.h2
           className="section-title mb-12 flex flex-wrap gap-x-2"
           initial="hidden"

@@ -75,10 +75,10 @@ const ContactSection = () => {
         animate={inView ? { opacity: 1, y: 0, rotateX: 0, scale: 1 } : {}}
         transition={{ duration: 0.8, type: 'spring', bounce: 0.3 }}
       >
-        <div className="text-center mb-16">
-          <p className="font-mono text-sm text-primary mb-2 tracking-widest uppercase">06 / Contact</p>
+        <div className="mb-16 text-left">
+          <p className="font-mono text-sm text-primary mb-2 tracking-widest uppercase">08 / Contact</p>
           <motion.h2
-            className="section-title mb-4 flex justify-center flex-wrap gap-x-2"
+            className="section-title mb-4 flex flex-wrap gap-x-2 text-left"
             initial="hidden"
             animate={inView ? "visible" : "hidden"}
             variants={{
@@ -113,7 +113,7 @@ const ContactSection = () => {
               ))}
             </span>
           </motion.h2>
-          <p className="section-subtitle mx-auto">
+          <p className="section-subtitle">
             I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
           </p>
         </div>

@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react';
 import Navbar from '@/components/Navbar';
 import HeroSection from '@/components/HeroSection';
 import AboutSection from '@/components/AboutSection';
+import WorkSection from '@/components/WorkSection';
 import ExpertiseSection from '@/components/ExpertiseSection';
 import ExperienceSection from '@/components/ExperienceSection';
 import ProjectsSection from '@/components/ProjectsSection';
@@ -23,6 +24,7 @@ const Index = () => {
       <main>
         <HeroSection />
         <AboutSection />
+        <WorkSection />
         <ExpertiseSection />
         <ExperienceSection />
         <ProjectsSection />
